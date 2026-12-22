@@ -1,6 +1,7 @@
 [
  {
   "id": "natural-queries",
+  "mark": "N",
   "name": "Natural Queries",
   "repos": [
    "natural-queries"
@@ -12,6 +13,7 @@
  },
  {
   "id": "sdcx-keypad",
+  "mark": "K",
   "name": "sdcx-keypad",
   "repos": [
    "sdcx-keypad"
@@ -23,6 +25,7 @@
  },
  {
   "id": "sweet-mainline",
+  "mark": "S",
   "name": "sweet-mainline",
   "repos": [
    "sweet-mainline"
@@ -32,6 +35,7 @@
  },
  {
   "id": "printpal-history",
+  "mark": "H",
   "name": "PrintPal History",
   "repos": [
    "printpal-history"
@@ -41,6 +45,7 @@
  },
  {
   "id": "printpal",
+  "mark": "P",
   "name": "PrintPal",
   "repos": [
    "PrintPal",
@@ -52,6 +57,7 @@
  },
  {
   "id": "claude-usage",
+  "mark": "C",
   "name": "Claude usage dashboard",
   "repos": [
    "claude-usage-dashboard"
@@ -62,6 +68,7 @@
  },
  {
   "id": "demurecs",
+  "mark": "D",
   "name": "DemureCS",
   "repos": [
    "DemureCourseSelection"
@@ -72,6 +79,7 @@
  },
  {
   "id": "pixel-site",
+  "mark": "X",
   "name": "The pixel-art site",
   "repos": [
    "parsaj.dev"
@@ -81,6 +89,7 @@
  },
  {
   "id": "teamup",
+  "mark": "T",
   "name": "TeamUp",
   "repos": [
    "TeamUp-Backend",

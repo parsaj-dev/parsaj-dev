@@ -12,7 +12,7 @@ same commits always give the same drawing, so a quiet week changes nothing. Stan
 glyphs.json holds the lettering as outlines (Rubik and JetBrains Mono, SIL Open Font License), because
 GitHub does not load fonts inside images. art.json holds the small picture in each window.
 """
-import json, math, os, re, sys, urllib.request
+import json, math, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -287,20 +287,69 @@ def draw(layers, theme, phone):
     return out
 
 
-def terminal(layers):
-    """The same core for a terminal, in ANSI colour: one row per month, one block for every 5 commits."""
-    esc, months = "\033", {}
-    for l in layers:
-        for c in l["commits"]: months.setdefault(c[0][:7], []).append((c[0], l["hue"]))
-    col = lambda h: "{};{};{}".format(*(int(THEMES["dark"][h][i:i + 2], 16) for i in (1, 3, 5)))
-    total = sum(len(l["commits"]) for l in layers)
-    out = ["", f"  {esc}[1mParsa Jafari{esc}[0m  software developer in Calgary", "  I build web products end to end and keep them running after launch.", "", f"  {total} commits, newest at the top. A block is 5 commits, its colour is the project.", ""]
-    for m in sorted(months, reverse=True):
-        hues = [h for _, h in sorted(months[m], reverse=True)]; blocks = [hues[i] for i in range(0, len(hues), 5)]
-        out.append(f"  {day(m + '-01', True)}  " + "".join(f"{esc}[38;2;{col(h)}m█" for h in blocks) + f"{esc}[0m {len(hues)}")
-    out.append("")
-    for l in layers: out.append(f"  {esc}[38;2;{col(l['hue'])}m█{esc}[0m {l['name']:<24} https://github.com/{OWNER}/{l['repos'][0]}")
-    return "\n".join(out + ["", "  https://parsaj.dev   hi@parsaj.dev", ""]) + "\n"
+def terminal(layers, plain=False):
+    """The same core for a terminal, 80 columns wide: stripes, trace, and a window per project on a line from its layer.
+    In colour each row holds two stripes (upper and lower half block). The plain one writes a letter per project instead."""
+    commits = sorted(([*c, l] for l in layers for c in l["commits"]), key=lambda c: c[0], reverse=True)
+    halves, rows = (1 if plain else 2), 5 * len(layers) - 1
+    per = math.ceil(len(commits) / (rows * halves)); bins = [commits[i:i + per] for i in range(0, len(commits), per)]
+    count = lambda b, l: sum(c[3] is l for c in b)
+    face = [max(layers, key=lambda l: count(b, l)) for b in bins]   # a stripe takes the colour of most of its commits
+    for l in layers:   # a small project still gets its best stripe
+        if not any(f is l for f in face): face[max(range(len(bins)), key=lambda i: count(bins[i], l))] = l
+    while len(face) % halves: face.append(None)
+    deep = len(face) // halves; rows = max(rows, deep)
+    rgb = lambda h, k=1: ";".join(str(round(v * k if k <= 1 else v + (255 - v) * (k - 1))) for v in bytes.fromhex(THEMES["dark"][h][1:]))
+    grid = [[(" ", "")] * 80 for _ in range(rows)]
+    def put(y, x, text, sgr=""):
+        for i, ch in enumerate(text): grid[y][x + i] = (ch, sgr)
+    core, trace, lanes, box = 9, 20, 24, 33; grey = "38;2;" + rgb("soft")
+    shade, last, shown = (.6, .82, 1.4, 1.1, 1, 1, 1, .92, .78, .6), None, -9
+    for y in range(deep):
+        top, low = face[y * halves], face[y * halves + halves - 1]
+        for i, k in enumerate(shade):
+            put(y, core + i, top["mark"] if plain else "▀", "38;2;" + rgb(top["hue"], k) + (";48;2;" + rgb(low["hue"], k) if low else ""))
+        part = [c for b in bins[y * halves:(y + 1) * halves] for c in b]
+        size = sum(math.log10(max(1, c[1])) for c in part) / len(part) / 4.4   # the usual size here, on the log scale of the page
+        n = min(32, max(1, round(size * 5 * 8))); put(y, trace, "█" * (n // 8) + (" ▏▎▍▌▋▊▉"[n % 8] if n % 8 else ""), "38;2;" + rgb("soft", .55))
+        month = part[0][0][:7]
+        if month != last and y - shown > 1: put(y, 0, day(part[0][0], True), grey); last, shown = month, y
+    taps = []   # each line starts in the longest stretch of its own colour, or the latest good one
+    rows_of = lambda l: [y for y in range(deep) if any(f is l for f in face[y * halves:(y + 1) * halves])]
+    for i, l in sorted(enumerate(layers), key=lambda p: len(rows_of(p[1]))):   # the project with the fewest stripes picks first
+        own, runs = rows_of(l), []
+        free = [y for y in own if y not in [t[0] for t in taps]] or own
+        for y in free:
+            if runs and runs[-1][-1] == y - 1: runs[-1].append(y)
+            else: runs.append([y])
+        run = runs[0] if l.get("at") == "latest" else max(runs, key=len)
+        y = run[len(run) // 2]; taps.append((y, y if i * 5 <= y < i * 5 + 4 else i * 5 + 1, l))   # level with its window: straight across
+    for lane, (y0, y1, l) in enumerate(sorted(taps, key=lambda t: -t[0])):   # deepest first: this order crosses least
+        c, x = "38;2;" + rgb(l["hue"]), lanes + lane
+        for i in range(core + 10, x):
+            if grid[y0][i][0] == " ": put(y0, i, "─", c)
+        for y in range(min(y0, y1) + 1, max(y0, y1)): put(y, x, "│", c)
+        for i in range(x + 1, box): put(y1, i, "─", c)
+        put(y0, x, "─" if y0 == y1 else "╮" if y1 > y0 else "╯", c)
+        if y0 != y1: put(y1, x, "╰" if y1 > y0 else "╭", c)
+    for i, l in enumerate(layers):
+        y, c, wide = i * 5, "38;2;" + rgb(l["hue"]), 80 - box
+        put(y, box + 1, "─" * (wide - 2) + "╮", grey); put(y + 3, box + 1, "─" * (wide - 2) + "╯", grey)
+        for q in range(4): put(y + q, box, l["mark"] if plain else "█", c)
+        meta = f'{len(l["commits"])} commits'
+        put(y + 1, box + 2, l["name"], "1"); put(y + 1, 78 - len(meta), meta, grey); put(y + 1, 79, "│", grey)
+        put(y + 2, box + 2, f'github.com/{OWNER}/{l["repos"][0]}'[:45], grey); put(y + 2, 79, "│", grey)
+    def line(cells):
+        out, now = "", ""
+        for ch, sgr in cells:
+            if sgr != now and not plain: out += "\033[0m" + (f"\033[{sgr}m" if sgr else "")
+            now = sgr; out += ch
+        return out.rstrip() if plain or not now else out + "\033[0m"
+    bold = (lambda t: t) if plain else (lambda t: f"\033[1m{t}\033[0m")
+    how = f"Each row is {per} commits, and its letter is the project." if plain else f"Each stripe is {per} commits, and its colour is the project."
+    return "\n".join(["", f"{bold('Parsa Jafari')}  software developer in Calgary", "I build web products end to end and keep them running after launch.", "",
+                      f"{len(commits)} commits, newest at the top.", how, "The grey bars are how many lines they changed.", "",
+                      *map(line, grid), "", "https://parsaj.dev   hi@parsaj.dev", ""]) + "\n"
 
 
 def main():
@@ -313,8 +362,7 @@ def main():
     files = {f"{part}{'-phone' if phone else ''}-{theme}.svg": svg for theme in THEMES for phone in (False, True) for part, svg in draw(layers, theme, phone).items()}
     (HERE / "img").mkdir(exist_ok=True)
     for f, svg in files.items(): (HERE / "img" / f).write_text(svg)
-    ansi = terminal(layers)
-    (HERE / "core.ansi").write_text(ansi); (HERE / "core.txt").write_text(re.sub("\033\\[[0-9;]*m", "", ansi))
+    (HERE / "core.ansi").write_text(terminal(layers)); (HERE / "core.txt").write_text(terminal(layers, plain=True))
     print(f"{sum(len(l['commits']) for l in layers)} commits, {len(files)} strips, {sum(map(len, files.values())) // 1024} KB")
 
 

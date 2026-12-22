@@ -1,29 +1,55 @@
 
-  Parsa Jafari  software developer in Calgary
-  I build web products end to end and keep them running after launch.
+Parsa Jafari  software developer in Calgary
+I build web products end to end and keep them running after launch.
 
-  687 commits, newest at the top. A block is 5 commits, its colour is the project.
+687 commits, newest at the top.
+Each row is 16 commits, and its letter is the project.
+The grey bars are how many lines they changed.
 
-  Dec 2026  ██████████████████████████████████████████████████ 248
-  Oct 2026  ██ 7
-  Sep 2026  ██████ 26
-  Aug 2026  █████ 23
-  Jun 2026  █████████████ 64
-  May 2026  ██████████ 46
-  Apr 2025  █████████████████████████████████████████████████ 245
-  Feb 2025  █ 3
-  Dec 2024  ███ 15
-  Oct 2024  ██ 10
+Dec 2026 SSSSSSSSSS─██▎─────────╮N─────────────────────────────────────────────╮
+         KKKKKKKKKK─█▉─────────╮│N Natural Queries                 169 commits │
+         NNNNNNNNNN─██▍────────││N github.com/parsaj-dev/natural-queries       │
+         HHHHHHHHHH─██▋──────╮ ││N─────────────────────────────────────────────╯
+         XXXXXXXXXX─██▎─────╮│ ││
+         TTTTTTTTTT █▉      ││ ││K─────────────────────────────────────────────╮
+         TTTTTTTTTT █▉      ││ ╰│K sdcx-keypad                      19 commits │
+         NNNNNNNNNN ██▋     ││  │K github.com/parsaj-dev/sdcx-keypad           │
+         TTTTTTTTTT ██▏     ││  │K─────────────────────────────────────────────╯
+         NNNNNNNNNN ██▋     ││  │
+         NNNNNNNNNN ██▍     ││  │S─────────────────────────────────────────────╮
+         NNNNNNNNNN ██▍     ││  ╰S sweet-mainline                    7 commits │
+         NNNNNNNNNN ██▋     ││   S github.com/parsaj-dev/sweet-mainline        │
+         NNNNNNNNNN ███▏    ││   S─────────────────────────────────────────────╯
+         NNNNNNNNNN ██      ││
+         PPPPPPPPPP ██▌     ││   H─────────────────────────────────────────────╮
+Sep 2026 PPPPPPPPPP─██▌────╮│╰───H PrintPal History                 18 commits │
+         PPPPPPPPPP ██▌    ││    H github.com/parsaj-dev/printpal-history      │
+Aug 2026 CCCCCCCCCC─██▎───╮││    H─────────────────────────────────────────────╯
+         DDDDDDDDDD ██    │││
+Jun 2026 DDDDDDDDDD─██▍──╮│││    P─────────────────────────────────────────────╮
+         NNNNNNNNNN ██▉  ││╰│────P PrintPal                         38 commits │
+         NNNNNNNNNN ██▊  ││ │    P github.com/parsaj-dev/PrintPal              │
+May 2026 TTTTTTTTTT █▊   ││ │    P─────────────────────────────────────────────╯
+         TTTTTTTTTT ██   ││ │
+         XXXXXXXXXX █▊   ││ │    C─────────────────────────────────────────────╮
+Apr 2025 TTTTTTTTTT █▎   │╰─│────C Claude usage dashboard           18 commits │
+         TTTTTTTTTT █▊   │  │    C github.com/parsaj-dev/claude-usage-dashboard│
+         TTTTTTTTTT █▌   │  │    C─────────────────────────────────────────────╯
+         TTTTTTTTTT █▏   │  │
+         TTTTTTTTTT ██▏  │  │    D─────────────────────────────────────────────╮
+         TTTTTTTTTT ██▏  ╰──│────D DemureCS                         57 commits │
+         TTTTTTTTTT █▉      │    D github.com/parsaj-dev/DemureCourseSelection │
+         TTTTTTTTTT─██──╮   │    D─────────────────────────────────────────────╯
+         TTTTTTTTTT ██▏ │   │
+         TTTTTTTTTT █▏  │   │    X─────────────────────────────────────────────╮
+         TTTTTTTTTT ██▏ │   ╰────X The pixel-art site               28 commits │
+         TTTTTTTTTT █▌  │        X github.com/parsaj-dev/parsaj.dev            │
+         TTTTTTTTTT ▌   │        X─────────────────────────────────────────────╯
+         TTTTTTTTTT █▏  │
+         TTTTTTTTTT █▉  │        T─────────────────────────────────────────────╮
+         NNNNNNNNNN ██▌ ╰────────T TeamUp                          333 commits │
+Dec 2024 DDDDDDDDDD ██▎          T github.com/parsaj-dev/TeamUp-Backend        │
+                                 T─────────────────────────────────────────────╯
 
-  █ Natural Queries          https://github.com/parsaj-dev/natural-queries
-  █ sdcx-keypad              https://github.com/parsaj-dev/sdcx-keypad
-  █ sweet-mainline           https://github.com/parsaj-dev/sweet-mainline
-  █ PrintPal History         https://github.com/parsaj-dev/printpal-history
-  █ PrintPal                 https://github.com/parsaj-dev/PrintPal
-  █ Claude usage dashboard   https://github.com/parsaj-dev/claude-usage-dashboard
-  █ DemureCS                 https://github.com/parsaj-dev/DemureCourseSelection
-  █ The pixel-art site       https://github.com/parsaj-dev/parsaj.dev
-  █ TeamUp                   https://github.com/parsaj-dev/TeamUp-Backend
-
-  https://parsaj.dev   hi@parsaj.dev
+https://parsaj.dev   hi@parsaj.dev
 
