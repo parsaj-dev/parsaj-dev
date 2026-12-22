@@ -1,0 +1,23 @@
+# Redraws the ice core on my profile once a week from the commits in my public repos.
+# If GitHub does not answer, the script stops before it writes and the last drawing stays up.
+# The same commits give the same drawing, so a quiet week adds no commit here.
+name: ice core
+on:
+  schedule: [{ cron: "23 9 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 core/draw.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add core/img core/core.ansi core/core.txt
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Ice core: weekly redraw"
+          git push

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "natural-queries",
+  "name": "Natural Queries",
+  "repos": [
+   "natural-queries"
+  ],
+  "hue": "nq",
+  "art": "nq",
+  "at": "latest",
+  "text": "Ask about Alberta's groundwater in plain English. It writes the SQL, checks it three ways, and runs it on 9.9 million real records in your browser. In pink: the wells dug by hand."
+ },
+ {
+  "id": "sdcx-keypad",
+  "name": "sdcx-keypad",
+  "repos": [
+   "sdcx-keypad"
+  ],
+  "hue": "sdcx",
+  "art": "sdcx",
+  "text": "A Linux driver for USB macro keypads. The vendor only had a web page, so I recovered the protocol from it. On PyPI, with a Nix flake.",
+  "at": "latest"
+ },
+ {
+  "id": "sweet-mainline",
+  "name": "sweet-mainline",
+  "repos": [
+   "sweet-mainline"
+  ],
+  "hue": "sweet",
+  "text": "Mainline Linux on a Redmi Note 10 Pro: kernel patches and bring-up notes."
+ },
+ {
+  "id": "printpal-history",
+  "name": "PrintPal History",
+  "repos": [
+   "printpal-history"
+  ],
+  "hue": "history",
+  "text": "PrintPal's print history on a server: ASP.NET Core, SQL Server, a live demo."
+ },
+ {
+  "id": "printpal",
+  "name": "PrintPal",
+  "repos": [
+   "PrintPal",
+   "printpal-net"
+  ],
+  "hue": "printpal",
+  "art": "printpal",
+  "text": "Finds the shipping label on a return PDF, turns it upright and prints it. In use at a shipping counter."
+ },
+ {
+  "id": "claude-usage",
+  "name": "Claude usage dashboard",
+  "repos": [
+   "claude-usage-dashboard"
+  ],
+  "hue": "usage",
+  "art": "claude",
+  "text": "Claude's usage limits in a terminal, down to one line of 40 columns. Sample numbers here."
+ },
+ {
+  "id": "demurecs",
+  "name": "DemureCS",
+  "repos": [
+   "DemureCourseSelection"
+  ],
+  "hue": "demure",
+  "art": "demure",
+  "text": "Every timetable that fits a student's courses, ranked, with the reasons. The search is checked against brute force."
+ },
+ {
+  "id": "pixel-site",
+  "name": "The pixel-art site",
+  "repos": [
+   "parsaj.dev"
+  ],
+  "hue": "pixel",
+  "text": "My last portfolio: a pixel world you walk through. Still up."
+ },
+ {
+  "id": "teamup",
+  "name": "TeamUp",
+  "repos": [
+   "TeamUp-Backend",
+   "TeamUp-Frontend"
+  ],
+  "hue": "teamup",
+  "art": "teamup",
+  "text": "Team matching for students, my SAIT capstone. Four designers, one developer, four months. The demo is live."
+ }
+]

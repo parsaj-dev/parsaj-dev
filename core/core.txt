@@ -1,0 +1,29 @@
+
+  Parsa Jafari  software developer in Calgary
+  I build web products end to end and keep them running after launch.
+
+  687 commits, newest at the top. A block is 5 commits, its colour is the project.
+
+  Dec 2026  ██████████████████████████████████████████████████ 248
+  Oct 2026  ██ 7
+  Sep 2026  ██████ 26
+  Aug 2026  █████ 23
+  Jun 2026  █████████████ 64
+  May 2026  ██████████ 46
+  Apr 2025  █████████████████████████████████████████████████ 245
+  Feb 2025  █ 3
+  Dec 2024  ███ 15
+  Oct 2024  ██ 10
+
+  █ Natural Queries          https://github.com/parsaj-dev/natural-queries
+  █ sdcx-keypad              https://github.com/parsaj-dev/sdcx-keypad
+  █ sweet-mainline           https://github.com/parsaj-dev/sweet-mainline
+  █ PrintPal History         https://github.com/parsaj-dev/printpal-history
+  █ PrintPal                 https://github.com/parsaj-dev/PrintPal
+  █ Claude usage dashboard   https://github.com/parsaj-dev/claude-usage-dashboard
+  █ DemureCS                 https://github.com/parsaj-dev/DemureCourseSelection
+  █ The pixel-art site       https://github.com/parsaj-dev/parsaj.dev
+  █ TeamUp                   https://github.com/parsaj-dev/TeamUp-Backend
+
+  https://parsaj.dev   hi@parsaj.dev
+
