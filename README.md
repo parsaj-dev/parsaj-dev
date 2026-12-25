@@ -3,5 +3,6 @@
 An ice core of my public code. Each stripe is one commit, newest at the top, and its colour is the project. The grey line is how many lines it changed. The snowflake is grown from the same commits, one arm per project. *Nix* is Latin for snow.
 
 **Try one:** [Natural Queries](https://naturalqueries.parsaj.dev) · [TeamUp](https://teamup.parsaj.dev) · [DemureCS](https://demurecs.parsaj.dev) · [the pixel-art site](https://pixel.parsaj.dev)<br>
+**In the Linux kernel:** [a fix to the wcd937x audio codec driver](https://github.com/torvalds/linux/commit/4a2de344d2a1), merged for 7.5<br>
 **Read how:** [case studies](https://parsaj.dev/work)<br>
 **Write to me:** [hi@parsaj.dev](mailto:hi@parsaj.dev) · [LinkedIn](https://www.linkedin.com/in/parsaj-dev/)
